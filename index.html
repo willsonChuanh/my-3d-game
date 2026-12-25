@@ -30,13 +30,17 @@
     }
     .skill-btn:active { transform: scale(0.92); }
   </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://jsdelivr.net"
-      }
-    }
+    <script>
+    const cdnHost = 'https://' + 'cdn.jsdelivr.net';
+    const pkgPath = '/npm/three@0.170.0/build/three.module.js';
+    const mapScript = document.createElement('script');
+    mapScript.type = 'importmap';
+    mapScript.textContent = JSON.stringify({
+      imports: { three: cdnHost + pkgPath }
+    });
+    document.head.appendChild(mapScript);
   </script>
+
 </head>
 <body>
   <div id="hud">
